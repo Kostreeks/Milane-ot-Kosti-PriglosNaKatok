@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пошли на каток</title>
+<link href="https://fonts.cdnfonts.com/css/circlet" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; }
+  :root { --font: 'Circlet', Arial, sans-serif; }
+
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: var(--font);
+    background: radial-gradient(circle at 50% 0%, #eaf4ff 0%, #f7fbff 60%, #ffffff 100%);
+    color: #1f2937;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; position: relative;
+    transition: background 0.8s ease;
+  }
+
+  /* ============ НОЧНОЙ ФОН ============ */
+  body.night {
+    background: radial-gradient(circle at 70% 18%, #1e293b 0%, #0f172a 55%, #020617 100%);
+    color: #e2e8f0;
+  }
+
+  .scene {
+    text-align: center; position: relative; z-index: 1; padding: 20px;
+  }
+
+  .question {
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.25; margin-bottom: 44px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  .buttons {
+    display: flex; gap: 36px; justify-content: center; flex-wrap: wrap;
+  }
+
+  button {
+    font-family: var(--font);
+    font-size: clamp(20px, 2.5vw, 26px);
+    padding: 14px 48px; border: none; border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .btn-yes {
+    background: #4ade80; color: #14532d;
+    box-shadow: 0 6px 20px rgba(74, 222, 128, 0.45);
+  }
+  .btn-yes:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(74,222,128,0.55); }
+
+  .btn-no {
+    background: #f87171; color: #7f1d1d;
+    box-shadow: 0 6px 20px rgba(248, 113, 113, 0.45);
+  }
+  .btn-no:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(248,113,113,0.55); }
+
+  @keyframes bubble-pop {
+    0%   { transform: scale(1);    opacity: 1;   filter: blur(0); }
+    40%  { transform: scale(1.35); opacity: 0.85; filter: blur(1px); }
+    70%  { transform: scale(1.7);  opacity: 0.35; filter: blur(3px); }
+    100% { transform: scale(2.4);  opacity: 0;   filter: blur(8px); }
+  }
+  .popping { animation: bubble-pop 0.55s ease-out forwards; pointer-events: none; }
+
+  .corner {
+    position: fixed;
+    font-family: var(--font);
+    font-size: clamp(18px, 2vw, 24px);
+    padding: 10px 22px; border-radius: 999px;
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    cursor: pointer;
+    opacity: 0; transform: scale(0.4);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    z-index: 20; user-select: none;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  .corner.show { opacity: 1; transform: scale(1); }
+  .corner.tr { top: 22px; right: 22px; }
+  .corner.tl { top: 22px; left: 22px; }
+
+  @keyframes burn {
+    0%   { transform: scale(1) rotate(0);    opacity: 1; filter: brightness(1); }
+    40%  { transform: scale(1.08) rotate(4deg); opacity: 0.85; filter: brightness(1.6) blur(1px); }
+    70%  { transform: scale(0.9) rotate(10deg);  opacity: 0.5;  filter: brightness(2.5) blur(3px); background: rgba(255,120,20,0.9); color: #fff; }
+    100% { transform: scale(0.2) rotate(25deg) translateY(-25px); opacity: 0; filter: brightness(4) blur(8px); background: transparent; }
+  }
+  .burning { animation: burn 0.85s ease-out forwards; pointer-events: none; }
+
+  @keyframes fade-out { to { opacity: 0; transform: scale(0.94); } }
+  @keyframes fade-in  { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-out { animation: fade-out 0.5s ease-out forwards; }
+  .fade-in  { animation: fade-in 0.55s ease-out; }
+
+  .sad { font-size: clamp(64px, 12vw, 100px); line-height: 1; margin-bottom: 24px; opacity: 0.85; }
+  .sorry { font-size: clamp(22px, 3.5vw, 32px); }
+
+  .time-question { font-size: clamp(26px, 4vw, 40px); margin-bottom: 26px; }
+  .time-input {
+    font-family: var(--font);
+    font-size: clamp(20px, 2.4vw, 24px);
+    padding: 14px 26px;
+    border: 2px solid #4ade80; border-radius: 999px;
+    outline: none; text-align: center;
+    display: block; margin: 0 auto;
+    min-width: 260px; max-width: 90vw;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .time-input:focus { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(74,222,128,0.2); }
+  .time-input.error { border-color: #ef4444; animation: shake 0.3s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .send-btn {
+    font-family: var(--font);
+    font-size: clamp(20px, 2.4vw, 24px);
+    padding: 14px 44px; border: none; border-radius: 999px;
+    background: #4ade80; color: #14532d; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(74, 222, 128, 0.45);
+    display: block; margin: 28px auto 0;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .send-btn:hover { transform: translateY(-2px); }
+  .send-btn:disabled { background: #bbf7d0; color: #166534; cursor: default; }
+
+  .pixel { position: fixed; pointer-events: none; z-index: 200; border-radius: 2px; }
+
+  /* ============ ЁЛОЧКА ============ */
+  .tree-container {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -52%);
+    text-align: center; z-index: 100;
+    animation: fade-in 0.6s ease-out;
+    transition: filter 1s ease-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tree-container.complete {
+    filter: drop-shadow(0 0 22px rgba(34, 197, 94, 0.5));
+  }
+  .tree-level {
+    display: block; line-height: 1.0; text-align: center;
+    white-space: nowrap;
+  }
+  .tree-char {
+    display: inline-block;
+    width: clamp(5px, 0.95vw, 13px);
+    height: clamp(9px, 1.35vw, 18px);
+    text-align: center;
+    font-family: var(--font);
+    font-size: clamp(9px, 1.35vw, 18px);
+    line-height: 1;
+    font-weight: bold;
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+    transition: opacity 0.35s ease,
+                transform 0.35s cubic-bezier(.2,1.4,.5,1),
+                color 0.2s ease,
+                text-shadow 0.2s ease;
+  }
+  .tree-char.visible { opacity: 1; transform: scale(1) rotate(0); }
+
+  .tree-char.one  { color: #22c55e; }
+  .tree-char.zero          { color: #ef4444; }
+  .tree-char.zero.yellow   { color: #eab308; }
+  .tree-char.zero.blue     { color: #3b82f6; }
+  .tree-char.zero.visible  { text-shadow: 0 0 8px currentColor; }
+
+  .tree-char.four { color: #ef4444; }
+  .tree-char.four.blinking {
+    animation: star-blink 0.85s ease-in-out infinite;
+  }
+  @keyframes star-blink {
+    0%, 100% {
+      color: #ff4444;
+      text-shadow: 0 0 10px #ef4444, 0 0 20px rgba(239,68,68,0.7);
+      transform: scale(1.1);
+    }
+    50% {
+      color: #7f1d1d;
+      text-shadow: 0 0 2px rgba(239,68,68,0.2);
+      transform: scale(0.85);
+    }
+  }
+
+  /* ============ НОВОГОДНЯЯ НАДПИСЬ ============ */
+  .tree-message {
+    margin-top: 14px;
+    font-size: clamp(16px, 2.6vw, 24px);
+    color: #fef3c7;
+    text-shadow: 0 0 14px rgba(253, 224, 71, 0.55);
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  /* ============ ПОДАРКИ ============ */
+  .gifts-row {
+    margin-top: 12px;
+    display: flex;
+    gap: clamp(10px, 2vw, 22px);
+    justify-content: center;
+    align-items: flex-end;
+    animation: fade-in 0.9s ease-out 2.8s both;
+  }
+  .gift {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(9px, 1.25vw, 16px);
+    line-height: 0.95;
+    text-align: center;
+    white-space: pre;
+    user-select: none;
+    filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
+  }
+  .gift div { line-height: 0.95; letter-spacing: 1px; }
+
+  /* ============ ЛУНА ============ */
+  .moon {
+    position: fixed;
+    top: 24px;
+    right: 32px;
+    width: 110px;
+    height: 110px;
+    z-index: 5;
+    pointer-events: none;
+    filter: drop-shadow(0 0 26px rgba(253, 224, 71, 0.55))
+            drop-shadow(0 0 60px rgba(251, 191, 36, 0.35));
+    animation: moon-pulse 4s ease-in-out infinite;
+  }
+  @keyframes moon-pulse {
+    0%, 100% { filter: drop-shadow(0 0 26px rgba(253,224,71,0.55)) drop-shadow(0 0 60px rgba(251,191,36,0.35)); }
+    50%      { filter: drop-shadow(0 0 36px rgba(253,224,71,0.75)) drop-shadow(0 0 80px rgba(251,191,36,0.5)); }
+  }
+  .moon span {
+    position: absolute;
+    font-family: Arial, sans-serif;
+    line-height: 1;
+    user-select: none;
+  }
+  /* Луна из 3 жёлто-тёмных полукругов (эффект месяца) */
+  .moon .m1 {
+    left: 0; top: 0;
+    font-size: 100px;
+    color: #facc15;
+    text-shadow: 0 0 24px #fbbf24;
+  }
+  .moon .m2 {
+    left: 28px; top: -6px;
+    font-size: 88px;
+    color: #a16207;
+    text-shadow: 0 0 12px rgba(161, 98, 7, 0.5);
+  }
+  .moon .m3 {
+    left: 28px; top: 38px;
+    font-size: 88px;
+    color: #a16207;
+    text-shadow: 0 0 12px rgba(161, 98, 7, 0.5);
+  }
+
+  /* ============ СНЕЖИНКИ ============ */
+  .snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+  }
+  .snowflake {
+    position: absolute;
+    top: -24px;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 0 0 6px rgba(255,255,255,0.7);
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(112vh) rotate(360deg); opacity: 0.15; }
+  }
+
+  /* ============ Уведомление про почту ============ */
+  .email-hint {
+    position: fixed; bottom: 16px; left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font);
+    font-size: clamp(12px, 1.3vw, 15px);
+    color: #374151;
+    z-index: 500;
+    background: rgba(255,255,255,0.96);
+    padding: 10px 22px; border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    max-width: 92vw;
+    text-align: center;
+    animation: fade-in 0.5s ease-out;
+  }
+  .email-hint a { color: #22c55e; font-weight: bold; text-decoration: underline; }
+</style>
+</head>
+
+<body>
+
+<div id="app">
+  <div class="scene" id="scene1">
+    <div class="question">пошли гулять на каток<br>2 января </div>
+    <div class="buttons">
+      <button class="btn-yes" id="btnYes">да</button>
+      <button class="btn-no"  id="btnNo">нет</button>
+    </div>
+  </div>
+</div>
+
+<div class="corner tr" id="corn1">точно?</div>
+<div class="corner tl" id="corn2">тоооооочно?</div>
+
+<script>
+  const app    = document.getElementById('app');
+  const scene1 = document.getElementById('scene1');
+  const btnYes = document.getElementById('btnYes');
+  const btnNo  = document.getElementById('btnNo');
+  const corn1  = document.getElementById('corn1');
+  const corn2  = document.getElementById('corn2');
+
+  /* ========== «НЕТ» ========== */
+  btnNo.addEventListener('click', () => {
+    if (btnNo.classList.contains('popping')) return;
+    btnNo.classList.add('popping');
+    setTimeout(() => {
+      btnNo.style.display = 'none';
+      corn1.classList.add('show');
+    }, 550);
+  });
+
+  /* ========== «точно?» ========== */
+  corn1.addEventListener('click', () => {
+    if (corn1.classList.contains('burning')) return;
+    corn1.classList.add('burning');
+    setTimeout(() => {
+      corn1.style.display = 'none';
+      corn2.classList.add('show');
+    }, 850);
+  });
+
+  /* ========== «тоооооочно?» ========== */
+  corn2.addEventListener('click', () => {
+    if (corn2.classList.contains('burning')) return;
+    corn2.classList.add('burning');
+    setTimeout(() => {
+      corn2.style.display = 'none';
+      showSadScene();
+    }, 850);
+  });
+
+  function showSadScene() {
+    scene1.classList.add('fade-out');
+    setTimeout(() => {
+      app.innerHTML = `
+        <div class="scene fade-in">
+          <div class="sad">☹</div>
+          <div class="sorry">прости, что потревожил</div>
+          <div class="sorry">НО ВСЁ РАВНО С НОВЫМ ГОДОМ ХО-ХО-ХО</div>
+        </div>`;
+    }, 500);
+  }
+
+  /* ========== «ДА» → сцена со временем ========== */
+  btnYes.addEventListener('click', () => {
+    corn1.style.display = 'none';
+    corn2.style.display = 'none';
+    scene1.classList.add('fade-out');
+    setTimeout(showTimeScene, 500);
+  });
+
+  function showTimeScene() {
+    app.innerHTML = `
+      <div class="scene fade-in">
+        <div class="time-question">а какое время?Или дата</div>
+        <input class="time-input" id="timeInput" type="text"
+               maxlength="60" placeholder="например, 15:00" autocomplete="off">
+        <button class="send-btn" id="sendBtn">отправить</button>
+      </div>`;
+
+    const input   = document.getElementById('timeInput');
+    const sendBtn = document.getElementById('sendBtn');
+    input.focus();
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') sendBtn.click();
+    });
+
+    sendBtn.addEventListener('click', () => {
+      const time = input.value.trim();
+      if (!time) {
+        input.classList.add('error');
+        input.focus();
+        setTimeout(() => input.classList.remove('error'), 400);
+        return;
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'отправляю…';
+
+      explodeButton(sendBtn);
+      sendEmail(time);
+      showEmailHint(time);
+
+      setTimeout(() => {
+        app.innerHTML = '';
+        showTree();
+      }, 950);
+    });
+  }
+
+  /* ========== Почта ========== */
+  function sendEmail(time) {
+    const subject = '🎿 Идём на каток 2 января!';
+    const body    = `Она согласилась пойти на каток 2 января.\nВремя: ${time}`;
+    const mailto  = `mailto:kosty.mol4@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  }
+
+  function showEmailHint(time) {
+    const subject = '🎿 Идём на каток 2 января!';
+    const body    = `Она согласилась пойти на каток 2 января.\nВремя: ${time}`;
+    const gmail   = `https://mail.google.com/mail/?view=cm&fs=1&to=kosty.mol4@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    const div = document.createElement('div');
+    div.className = 'email-hint';
+    div.innerHTML = `✉️ Письмо открылось в почте. Не открылось? <a href="${gmail}" target="_blank" rel="noopener">Отправить через Gmail</a>`;
+    document.body.appendChild(div);
+
+    setTimeout(() => { div.style.opacity = '0'; div.style.transition = 'opacity 1s'; }, 15000);
+    setTimeout(() => div.remove(), 17000);
+  }
+
+  /* ========== Разлёт кнопки ========== */
+  function explodeButton(btn) {
+    const rect = btn.getBoundingClientRect();
+    const cx   = rect.left + rect.width  / 2;
+    const cy   = rect.top  + rect.height / 2;
+    const colors = ['#4ade80', '#22c55e', '#16a34a', '#86efac', '#ffffff', '#bbf7d0'];
+
+    for (let i = 0; i < 80; i++) {
+      const p = document.createElement('div');
+      p.className = 'pixel';
+      const size = 4 + Math.random() * 7;
+      p.style.width  = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left   = (cx - size / 2) + 'px';
+      p.style.top    = (cy - size / 2) + 'px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.opacity = '1';
+      document.body.appendChild(p);
+
+      const angle = Math.random() * Math.PI * 2;
+      const dist  = 90 + Math.random() * 260;
+      const dx    = Math.cos(angle) * dist;
+      const dy    = Math.sin(angle) * dist;
+      const rot   = (Math.random() - 0.5) * 720;
+
+      p.style.transition = 'transform 1.1s cubic-bezier(.2,.8,.3,1), opacity 1.1s ease-out';
+
+      requestAnimationFrame(() => {
+        p.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+        p.style.opacity   = '0';
+      });
+      setTimeout(() => p.remove(), 1300);
+    }
+    btn.style.opacity = '0';
+  }
+
+  /* ========== ЛУНА ========== */
+  function createMoon() {
+    const moon = document.createElement('div');
+    moon.className = 'moon';
+    moon.innerHTML = `
+      <span class="m1">●</span>
+      <span class="m2">●</span>
+      <span class="m3">●</span>
+    `;
+    document.body.appendChild(moon);
+  }
+
+  /* ========== СНЕЖИНКИ ========== */
+  function startSnow() {
+    const container = document.createElement('div');
+    container.className = 'snow-container';
+    document.body.appendChild(container);
+
+    setInterval(() => {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      flake.textContent = '*';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (10 + Math.random() * 16) + 'px';
+      flake.style.animationDuration = (5 + Math.random() * 7) + 's';
+      flake.style.animationDelay = Math.random() * 1.5 + 's';
+      flake.style.opacity = 0.45 + Math.random() * 0.55;
+      container.appendChild(flake);
+
+      setTimeout(() => flake.remove(), 14000);
+    }, 180);
+  }
+
+  /* ========== ПОДАРОК ========== */
+  function createGift(boxColor, ribbonColor, hasBow) {
+    const gift = document.createElement('div');
+    gift.className = 'gift';
+
+    // Базовая форма: 5×5 с бантом сверху
+    const rows = hasBow
+      ? [
+          [' ', '§', '§', '§', ' '],   // бант
+          ['§', '§', '§', '§', '§'],   // крышка
+          ['§', '§', '§', '§', '§'],   // коробка
+          ['§', '§', '§', '§', '§'],
+          ['§', '§', '§', '§', '§']
+        ]
+      : [
+          ['§', '§', '§', '§', '§'],
+          ['§', '§', '§', '§', '§'],
+          ['§', '§', '§', '§', '§'],
+          ['§', '§', '§', '§', '§']
+        ];
+
+    rows.forEach((row, ri) => {
+      const line = document.createElement('div');
+      row.forEach((ch, ci) => {
+        const s = document.createElement('span');
+        s.textContent = ch;
+        if (ch === '§') {
+          const isRibbonCol = (ci === 2);
+          const isBowRow    = hasBow && ri === 0;
+          const isLidRow    = hasBow && ri === 1;
+
+          if (isBowRow) {
+            s.style.color = ribbonColor;
+            s.style.textShadow = '0 0 6px ' + ribbonColor;
+          } else if (isRibbonCol) {
+            s.style.color = ribbonColor;
+            s.style.textShadow = '0 0 4px ' + ribbonColor;
+          } else if (isLidRow) {
+            s.style.color = boxColor;
+            s.style.filter = 'brightness(1.15)';
+          } else {
+            s.style.color = boxColor;
+          }
+        }
+        line.appendChild(s);
+      });
+      gift.appendChild(line);
+    });
+
+    return gift;
+  }
+
+  /* ========== ЁЛОЧКА ========== */
+  function showTree() {
+    document.body.classList.add('night');
+    createMoon();
+    startSnow();
+
+    const container = document.createElement('div');
+    container.className = 'tree-container';
+    document.body.appendChild(container);
+
+    // Звезда — маленький ромб 7×7
+    const star = [
+      '   4   ',
+      '  444  ',
+      ' 44444 ',
+      '4444444',
+      ' 44444 ',
+      '  444  ',
+      '   4   '
+    ];
+
+    // Тело ёлочки — уже и короче (10 уровней)
+    const bodyRows = 10;
+    const body = [];
+    for (let i = 0; i < bodyRows; i++) {
+      const width = 2 * i + 1;
+      let row = '';
+      for (let j = 0; j < width; j++) {
+        if (j === 0 || j === width - 1) {
+          row += '1';
+        } else {
+          row += Math.random() < 0.45 ? '0' : '1';
+        }
+      }
+      body.push(row);
+    }
+
+    // Ствол — 3×3
+    const trunk = ['111', '111', '111'];
+
+    const allRows  = [...star, ...body, ...trunk];
+    const maxWidth = Math.max(...allRows.map(r => r.length));
+
+    const fourEls = [];
+    const oneEls  = [];
+    const zeroEls = [];
+
+    allRows.forEach(row => {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'tree-level';
+
+      const padLeft = Math.floor((maxWidth - row.length) / 2);
+      for (let p = 0; p < padLeft; p++) {
+        const sp = document.createElement('span');
+        sp.className = 'tree-char';
+        rowEl.appendChild(sp);
+      }
+
+      for (const ch of row) {
+        const el = document.createElement('span');
+
+        if (ch === '4') {
+          el.textContent = '4';
+          el.className = 'tree-char four';
+          fourEls.push(el);
+        } else if (ch === '1') {
+          el.textContent = '1';
+          el.className = 'tree-char one';
+          oneEls.push(el);
+        } else if (ch === '0') {
+          el.textContent = '0';
+          const color = ['', 'yellow', 'blue'][Math.floor(Math.random() * 3)];
+          el.className = 'tree-char zero' + (color ? ' ' + color : '');
+          el.dataset.color = color;
+          zeroEls.push(el);
+        }
+        rowEl.appendChild(el);
+      }
+
+      const padRight = maxWidth - row.length - padLeft;
+      for (let p = 0; p < padRight; p++) {
+        const sp = document.createElement('span');
+        sp.className = 'tree-char';
+        rowEl.appendChild(sp);
+      }
+
+      container.appendChild(rowEl);
+    });
+
+    // Надпись под ёлкой
+    const msg = document.createElement('div');
+    msg.className = 'tree-message';
+    msg.textContent = 'Ну, чо с НОВЫМ ГОДОМ ☺';
+    container.appendChild(msg);
+
+    // Подарки
+    const giftsRow = document.createElement('div');
+    giftsRow.className = 'gifts-row';
+
+    const giftColors = [
+      ['#ef4444', '#fde68a'],   // красный + золотой бант
+      ['#3b82f6', '#ffffff'],   // синий + белый
+      ['#22c55e', '#fbbf24'],   // зелёный + жёлтый
+      ['#a855f7', '#fde68a'],   // фиолетовый + золотой
+      ['#f59e0b', '#ef4444']    // оранжевый + красный
+    ];
+
+    giftColors.forEach(([box, ribbon], i) => {
+      const gift = createGift(box, ribbon, true);
+      gift.style.animationDelay = (2.8 + i * 0.15) + 's';
+      gift.style.animation = 'fade-in 0.6s ease-out ' + (2.8 + i * 0.15) + 's both';
+      giftsRow.appendChild(gift);
+    });
+
+    container.appendChild(giftsRow);
+
+    // Анимации появления
+    fourEls.forEach((el, i) => {
+      setTimeout(() => {
+        el.classList.add('visible');
+        setTimeout(() => el.classList.add('blinking'), 500);
+      }, i * 45);
+    });
+
+    oneEls.forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 450 + i * 6);
+    });
+
+    zeroEls.forEach(el => {
+      setTimeout(() => {
+        el.classList.add('visible');
+        startZeroToggle(el);
+      }, 800 + Math.random() * 900);
+    });
+
+    setTimeout(() => container.classList.add('complete'), 4500);
+  }
+
+  /* ========== Переключение 0 ⇄ 1 ========== */
+  function startZeroToggle(el) {
+    let isOne = false;
+
+    function tick() {
+      const delay = 350 + Math.random() * 100;
+      setTimeout(() => {
+        const color = el.dataset.color;
+
+        if (isOne) {
+          el.classList.remove('one');
+          el.classList.add('zero');
+          if (color) el.classList.add(color);
+          el.textContent = '0';
+        } else {
+          el.classList.remove('zero', 'yellow', 'blue');
+          el.classList.add('one');
+          el.textContent = '1';
+        }
+        isOne = !isOne;
+        tick();
+      }, delay);
+    }
+
+    setTimeout(tick, Math.random() * 400);
+  }
+</script>
+</body>
+</html>
