@@ -24,15 +24,12 @@
     transition: background 0.8s ease;
   }
 
-  /* ============ НОЧНОЙ ФОН ============ */
   body.night {
     background: radial-gradient(circle at 70% 18%, #1e293b 0%, #0f172a 55%, #020617 100%);
     color: #e2e8f0;
   }
 
-  .scene {
-    text-align: center; position: relative; z-index: 1; padding: 20px;
-  }
+  .scene { text-align: center; position: relative; z-index: 1; padding: 20px; }
 
   .question {
     font-size: clamp(28px, 5vw, 44px);
@@ -40,9 +37,7 @@
     text-shadow: 0 2px 12px rgba(0,0,0,0.08);
   }
 
-  .buttons {
-    display: flex; gap: 36px; justify-content: center; flex-wrap: wrap;
-  }
+  .buttons { display: flex; gap: 36px; justify-content: center; flex-wrap: wrap; }
 
   button {
     font-family: var(--font);
@@ -53,16 +48,10 @@
     position: relative;
   }
 
-  .btn-yes {
-    background: #4ade80; color: #14532d;
-    box-shadow: 0 6px 20px rgba(74, 222, 128, 0.45);
-  }
+  .btn-yes { background: #4ade80; color: #14532d; box-shadow: 0 6px 20px rgba(74, 222, 128, 0.45); }
   .btn-yes:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(74,222,128,0.55); }
 
-  .btn-no {
-    background: #f87171; color: #7f1d1d;
-    box-shadow: 0 6px 20px rgba(248, 113, 113, 0.45);
-  }
+  .btn-no { background: #f87171; color: #7f1d1d; box-shadow: 0 6px 20px rgba(248, 113, 113, 0.45); }
   .btn-no:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(248,113,113,0.55); }
 
   @keyframes bubble-pop {
@@ -192,24 +181,14 @@
       star-glow 1.4s ease-in-out 0.7s infinite;
     filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 22px rgba(250,204,21,0.6));
   }
-  .tree-star svg {
-    width: clamp(34px, 4.5vw, 58px);
-    height: clamp(34px, 4.5vw, 58px);
-    display: block;
-  }
+  .tree-star svg { width: clamp(34px, 4.5vw, 58px); height: clamp(34px, 4.5vw, 58px); display: block; }
   @keyframes star-appear {
     0%   { opacity: 0; transform: scale(0) rotate(-180deg); }
     100% { opacity: 1; transform: scale(1) rotate(0deg); }
   }
   @keyframes star-glow {
-    0%, 100% {
-      filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 22px rgba(250,204,21,0.6));
-      transform: scale(1);
-    }
-    50% {
-      filter: drop-shadow(0 0 20px #fde047) drop-shadow(0 0 40px rgba(250,204,21,0.9));
-      transform: scale(1.08);
-    }
+    0%, 100% { filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 22px rgba(250,204,21,0.6)); transform: scale(1); }
+    50%      { filter: drop-shadow(0 0 20px #fde047) drop-shadow(0 0 40px rgba(250,204,21,0.9)); transform: scale(1.08); }
   }
 
   /* ============ НОВОГОДНЯЯ НАДПИСЬ ============ */
@@ -244,53 +223,104 @@
   /* ============ ЛУНА ============ */
   .moon {
     position: fixed;
-    top: 24px;
-    right: 32px;
-    width: 110px;
-    height: 110px;
+    top: 90px;
+    right: 28px;
+    width: 78px;
+    height: 78px;
     z-index: 5;
     pointer-events: none;
-    filter: drop-shadow(0 0 26px rgba(253, 224, 71, 0.55))
-            drop-shadow(0 0 60px rgba(251, 191, 36, 0.35));
+    filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.55))
+            drop-shadow(0 0 42px rgba(251, 191, 36, 0.35));
     animation: moon-pulse 4s ease-in-out infinite;
   }
   @keyframes moon-pulse {
-    0%, 100% { filter: drop-shadow(0 0 26px rgba(253,224,71,0.55)) drop-shadow(0 0 60px rgba(251,191,36,0.35)); }
-    50%      { filter: drop-shadow(0 0 36px rgba(253,224,71,0.75)) drop-shadow(0 0 80px rgba(251,191,36,0.5)); }
+    0%, 100% { filter: drop-shadow(0 0 18px rgba(253,224,71,0.55)) drop-shadow(0 0 42px rgba(251,191,36,0.35)); }
+    50%      { filter: drop-shadow(0 0 26px rgba(253,224,71,0.75)) drop-shadow(0 0 58px rgba(251,191,36,0.5)); }
   }
-  .moon span {
-    position: absolute;
-    font-family: Arial, sans-serif;
-    line-height: 1;
-    user-select: none;
-  }
-  .moon .m1 { left: 0; top: 0; font-size: 100px; color: #facc15; text-shadow: 0 0 24px #fbbf24; }
-  .moon .m2 { left: 28px; top: -6px; font-size: 88px; color: #a16207; text-shadow: 0 0 12px rgba(161, 98, 7, 0.5); }
-  .moon .m3 { left: 28px; top: 38px; font-size: 88px; color: #a16207; text-shadow: 0 0 12px rgba(161, 98, 7, 0.5); }
+  .moon span { position: absolute; font-family: Arial, sans-serif; line-height: 1; user-select: none; }
+  .moon .m1 { left: 0; top: 0; font-size: 72px; color: #facc15; text-shadow: 0 0 18px #fbbf24; }
+  .moon .m2 { left: 20px; top: -4px; font-size: 64px; color: #a16207; text-shadow: 0 0 10px rgba(161, 98, 7, 0.5); }
+  .moon .m3 { left: 20px; top: 27px; font-size: 64px; color: #a16207; text-shadow: 0 0 10px rgba(161, 98, 7, 0.5); }
 
   /* ============ СНЕЖИНКИ ============ */
-  .snow-container {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 50;
-    overflow: hidden;
-  }
+  .snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
   .snowflake {
-    position: absolute;
-    top: -24px;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
-    line-height: 1;
+    position: absolute; top: -24px; color: #ffffff;
+    font-family: Arial, sans-serif; font-weight: bold; line-height: 1;
     text-shadow: 0 0 6px rgba(255,255,255,0.7);
-    animation-name: fall;
-    animation-timing-function: linear;
-    animation-fill-mode: forwards;
+    animation-name: fall; animation-timing-function: linear; animation-fill-mode: forwards;
   }
   @keyframes fall {
     0%   { transform: translateY(0) rotate(0deg); opacity: 0.9; }
     100% { transform: translateY(112vh) rotate(360deg); opacity: 0.15; }
+  }
+
+  /* ============ ФЕЙЕРВЕРК ============ */
+  .fireworks-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    overflow: hidden;
+  }
+  .firework-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    border-radius: 50%;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .firework-particle.explode {
+    animation: firework-burst 1.5s cubic-bezier(.15,.6,.3,1) forwards;
+  }
+  .firework-particle.explode-heart {
+    animation: firework-burst 1.9s cubic-bezier(.15,.6,.3,1) forwards;
+  }
+  @keyframes firework-burst {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    70%  { opacity: 0.9; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+  }
+
+  .firework-flash {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border-radius: 50%;
+    opacity: 0;
+    animation: flash 0.5s ease-out forwards;
+  }
+  @keyframes flash {
+    0%   { opacity: 1; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(3); }
+  }
+
+  .firework-M {
+    position: absolute;
+    font-family: var(--font), Arial, sans-serif;
+    font-weight: bold;
+    font-size: clamp(30px, 4.5vw, 56px);
+    color: #ffffff;
+    text-shadow:
+      0 0 10px #ff4488,
+      0 0 20px #ff2266,
+      0 0 32px #ff3366,
+      0 0 48px #ff4488;
+    transform: translate(-50%, -50%);
+    animation: M-appear 1.5s ease-out forwards;
+    will-change: transform, opacity;
+    letter-spacing: 2px;
+  }
+  @keyframes M-appear {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+    25%  { opacity: 1; transform: translate(-50%, -50%) scale(1.35); }
+    55%  { opacity: 1; transform: translate(-50%, -50%) scale(1.0); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
   }
 
   /* ============ Уведомление про почту ============ */
@@ -567,6 +597,118 @@
     return gift;
   }
 
+  /* ========== ФЕЙЕРВЕРК ========== */
+  function startFireworks() {
+    const container = document.createElement('div');
+    container.className = 'fireworks-container';
+    document.body.appendChild(container);
+
+    // ⚠️ ВОТ ТУТ МЕНЯЕТСЯ ШАНС СЕРДЕЧКА:
+    // 0.5 = 50%.  0.3 = 30%,  0.8 = 80% и т.д.
+    const HEART_CHANCE = 0.15;
+
+    function loop() {
+      if (Math.random() < HEART_CHANCE) {
+        heartFirework(container);
+      } else {
+        normalFirework(container);
+      }
+      // следующая ракета через 1.2–2.2 сек
+      setTimeout(loop, 1200 + Math.random() * 1000);
+    }
+
+    loop();
+  }
+
+  /* --- обычный разноцветный фейерверк --- */
+  function normalFirework(container) {
+    const x = 15 + Math.random() * 70;   // vw
+    const y = 10 + Math.random() * 30;   // vh (сверху)
+    const palette = ['#ff4444', '#ffaa00', '#44ff44', '#44aaff', '#ff44ff', '#ffff44', '#ffffff'];
+    const color   = palette[Math.floor(Math.random() * palette.length)];
+    const count   = 40 + Math.floor(Math.random() * 25);
+
+    // вспышка в центре
+    const flash = document.createElement('div');
+    flash.className = 'firework-flash';
+    flash.style.left = x + 'vw';
+    flash.style.top  = y + 'vh';
+    flash.style.background = color;
+    flash.style.boxShadow = `0 0 20px ${color}`;
+    container.appendChild(flash);
+    setTimeout(() => flash.remove(), 700);
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'firework-particle';
+      p.style.left = x + 'vw';
+      p.style.top  = y + 'vh';
+      p.style.background = color;
+      p.style.boxShadow = `0 0 6px ${color}, 0 0 14px ${color}`;
+      container.appendChild(p);
+
+      const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+      const dist  = 60 + Math.random() * 130;
+      const dx    = Math.cos(angle) * dist;
+      const dy    = Math.sin(angle) * dist;
+
+      p.style.setProperty('--dx', dx + 'px');
+      p.style.setProperty('--dy', dy + 'px');
+
+      requestAnimationFrame(() => p.classList.add('explode'));
+      setTimeout(() => p.remove(), 1700);
+    }
+  }
+
+  /* --- сердечко с буквой М в середине --- */
+  function heartFirework(container) {
+    const x = 22 + Math.random() * 56;  // vw (ближе к центру)
+    const y = 12 + Math.random() * 26;  // vh
+    const palette = ['#ff4488', '#ff6688', '#ff3366', '#ff88aa', '#ff2266', '#ff99bb'];
+    const count   = 64;
+    const scale   = 3.6 + Math.random() * 0.5;
+
+    for (let i = 0; i < count; i++) {
+      const t  = (i / count) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t)
+                  - 5 * Math.cos(2 * t)
+                  - 2 * Math.cos(3 * t)
+                  - Math.cos(4 * t));
+
+      const p = document.createElement('div');
+      p.className = 'firework-particle';
+      p.style.left = x + 'vw';
+      p.style.top  = y + 'vh';
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      p.style.background = color;
+      p.style.boxShadow = `0 0 8px ${color}, 0 0 18px ${color}`;
+      container.appendChild(p);
+
+      // небольшой разброс, чтобы сердечко не было "идеальным"
+      const jitter = 6;
+      const dx = hx * scale + (Math.random() - 0.5) * jitter;
+      const dy = hy * scale + (Math.random() - 0.5) * jitter;
+
+      p.style.setProperty('--dx', dx + 'px');
+      p.style.setProperty('--dy', dy + 'px');
+
+      requestAnimationFrame(() => p.classList.add('explode-heart'));
+      setTimeout(() => p.remove(), 2100);
+    }
+
+    // Буква М появляется в центре сердечка
+    setTimeout(() => {
+      const m = document.createElement('div');
+      m.className = 'firework-M';
+      m.textContent = 'М';
+      m.style.left = x + 'vw';
+      m.style.top  = y + 'vh';
+      container.appendChild(m);
+      setTimeout(() => m.remove(), 1600);
+    }, 380);
+  }
+
   /* ========== ЁЛОЧКА ========== */
   function showTree() {
     document.body.classList.add('night');
@@ -577,7 +719,7 @@
     container.className = 'tree-container';
     document.body.appendChild(container);
 
-    /* ===== SVG-звезда на макушке ===== */
+    /* ===== SVG-звезда ===== */
     const starWrap = document.createElement('div');
     starWrap.className = 'tree-star';
     starWrap.innerHTML = `
@@ -615,7 +757,6 @@
       body.push(row);
     }
 
-    /* Ствол — 3×3 */
     const trunk = ['111', '111', '111'];
 
     const allRows  = [...body, ...trunk];
@@ -701,6 +842,9 @@
     });
 
     setTimeout(() => container.classList.add('complete'), 4500);
+
+    /* ===== Запуск фейерверка после сборки ёлочки ===== */
+    setTimeout(startFireworks, 5000);
   }
 
   /* ========== Переключение 0 ⇄ 1 ========== */
