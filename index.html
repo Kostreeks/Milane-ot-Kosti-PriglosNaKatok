@@ -171,7 +171,7 @@
   .tree-char.zero.blue     { color: #3b82f6; }
   .tree-char.zero.visible  { text-shadow: 0 0 8px currentColor; }
 
-  /* ============ ЗВЕЗДА ============ */
+  /* ============ ЗВЕЗДА НА ЁЛКЕ ============ */
   .tree-star {
     display: flex;
     justify-content: center;
@@ -191,14 +191,31 @@
     50%      { filter: drop-shadow(0 0 20px #fde047) drop-shadow(0 0 40px rgba(250,204,21,0.9)); transform: scale(1.08); }
   }
 
-  /* ============ НОВОГОДНЯЯ НАДПИСЬ ============ */
+  /* ============ ГИРЛЯНДА-НАДПИСЬ ============ */
   .tree-message {
     margin-top: 14px;
     font-size: clamp(16px, 2.6vw, 24px);
     color: #fef3c7;
-    text-shadow: 0 0 14px rgba(253, 224, 71, 0.55);
     white-space: nowrap;
     letter-spacing: 0.5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* тень для читаемости на белом снегу */
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.55));
+  }
+  .garland-char {
+    display: inline-block;
+    animation: garland-blink 2.6s ease-in-out infinite;
+  }
+  @keyframes garland-blink {
+    0%, 100% { color: #ff4444; text-shadow: 0 0 8px #ff4444, 0 0 18px #ff4444; }
+    14%      { color: #ffaa00; text-shadow: 0 0 8px #ffaa00, 0 0 18px #ffaa00; }
+    28%      { color: #ffff44; text-shadow: 0 0 8px #ffff44, 0 0 18px #ffff44; }
+    42%      { color: #44ff44; text-shadow: 0 0 8px #44ff44, 0 0 18px #44ff44; }
+    57%      { color: #44aaff; text-shadow: 0 0 8px #44aaff, 0 0 18px #44aaff; }
+    71%      { color: #ff44ff; text-shadow: 0 0 8px #ff44ff, 0 0 18px #ff44ff; }
+    85%      { color: #ffffff; text-shadow: 0 0 8px #ffffff, 0 0 18px #ffffff; }
   }
 
   /* ============ ПОДАРКИ ============ */
@@ -242,6 +259,26 @@
   .moon .m2 { left: 20px; top: -4px; font-size: 64px; color: #a16207; text-shadow: 0 0 10px rgba(161, 98, 7, 0.5); }
   .moon .m3 { left: 20px; top: 27px; font-size: 64px; color: #a16207; text-shadow: 0 0 10px rgba(161, 98, 7, 0.5); }
 
+  /* ============ ЗВЁЗДЫ НА НЕБЕ ============ */
+  .stars-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+  }
+  .star-dot {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 4px #ffffff, 0 0 10px rgba(255,255,255,0.65);
+    animation: star-twinkle ease-in-out infinite;
+  }
+  @keyframes star-twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.75); }
+    50%      { opacity: 1;    transform: scale(1.25); }
+  }
+
   /* ============ СНЕЖИНКИ ============ */
   .snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
   .snowflake {
@@ -255,23 +292,37 @@
     100% { transform: translateY(112vh) rotate(360deg); opacity: 0.15; }
   }
 
-  /* ============ ФЕЙЕРВЕРК ============ */
-  .fireworks-container {
+  /* ============ СУГРОБЫ (от ствола до низа, во всю ширину) ============ */
+  .snowdrifts {
     position: fixed;
-    inset: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    /* 46vh → верх блока на 54vh; волна в SVG у самого верха,
+       поэтому кромка сугроба ложится ровно под ствол (≈57vh) */
+    height: 46vh;
+    z-index: 60;
     pointer-events: none;
-    z-index: 90;
-    overflow: hidden;
-  }
-  .firework-particle {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    margin-left: -3px;
-    margin-top: -3px;
-    border-radius: 50%;
     opacity: 0;
-    will-change: transform, opacity;
+    animation: snowdrift-in 1.2s ease-out 1.5s forwards;
+  }
+  @keyframes snowdrift-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .snowdrifts svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* ============ ФЕЙЕРВЕРК ============ */
+  .fireworks-container { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+  .firework-particle {
+    position: absolute; width: 6px; height: 6px;
+    margin-left: -3px; margin-top: -3px;
+    border-radius: 50%; opacity: 0; will-change: transform, opacity;
   }
   .firework-particle.explode {
     animation: firework-burst 1.5s cubic-bezier(.15,.6,.3,1) forwards;
@@ -284,22 +335,16 @@
     70%  { opacity: 0.9; }
     100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
   }
-
   .firework-flash {
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    margin-left: -15px;
-    margin-top: -15px;
-    border-radius: 50%;
-    opacity: 0;
+    position: absolute; width: 30px; height: 30px;
+    margin-left: -15px; margin-top: -15px;
+    border-radius: 50%; opacity: 0;
     animation: flash 0.5s ease-out forwards;
   }
   @keyframes flash {
     0%   { opacity: 1; transform: scale(0.5); }
     100% { opacity: 0; transform: scale(3); }
   }
-
   .firework-M {
     position: absolute;
     font-family: var(--font), Arial, sans-serif;
@@ -525,6 +570,31 @@
     document.body.appendChild(moon);
   }
 
+  /* ========== ЗВЁЗДЫ НА НЕБЕ ========== */
+  function startStars() {
+    const container = document.createElement('div');
+    container.className = 'stars-container';
+    document.body.appendChild(container);
+
+    const count = 90;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('div');
+      s.className = 'star-dot';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top  = Math.random() * 62 + 'vh';
+      const size = 1 + Math.random() * 2.5;
+      s.style.width  = size + 'px';
+      s.style.height = size + 'px';
+      s.style.animationDuration = (2 + Math.random() * 3) + 's';
+      s.style.animationDelay    = (Math.random() * 3) + 's';
+      if (Math.random() < 0.25) {
+        s.style.background = '#fff7cc';
+        s.style.boxShadow = '0 0 4px #fff7cc, 0 0 10px rgba(255,247,204,0.65)';
+      }
+      container.appendChild(s);
+    }
+  }
+
   /* ========== СНЕЖИНКИ ========== */
   function startSnow() {
     const container = document.createElement('div');
@@ -544,6 +614,46 @@
 
       setTimeout(() => flake.remove(), 14000);
     }, 180);
+  }
+
+  /* ========== СУГРОБЫ (волна у самого верха, сплошная заливка вниз) ========== */
+  function createSnowdrifts() {
+    const wrap = document.createElement('div');
+    wrap.className = 'snowdrifts';
+    wrap.innerHTML = `
+      <svg viewBox="0 0 1200 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- задний слой — голубоватый, чуть выше -->
+        <path d="M0,18 Q150,4 300,18 Q450,32 600,6 Q750,4 900,20 Q1050,34 1200,18 L1200,160 L0,160 Z"
+              fill="#cbd5e1" opacity="0.85"/>
+        <!-- передний слой — белый, кромка у ствола -->
+        <path d="M0,28 Q150,14 300,28 Q450,42 600,18 Q750,14 900,30 Q1050,44 1200,28 L1200,160 L0,160 Z"
+              fill="#ffffff" opacity="0.98"/>
+      </svg>`;
+    return wrap;
+  }
+
+  /* ========== ГИРЛЯНДА-НАДПИСЬ ========== */
+  function createGarlandMessage() {
+    const msg = document.createElement('div');
+    msg.className = 'tree-message';
+    const text = 'Ну, чо с НОВЫМ ГОДОМ ☺';
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const s = document.createElement('span');
+
+      if (ch === ' ') {
+        s.innerHTML = '&nbsp;';
+        s.style.display = 'inline-block';
+        s.style.width = '0.4em';
+      } else {
+        s.textContent = ch;
+        s.className = 'garland-char';
+        s.style.animationDelay = (i * 0.13) + 's';
+      }
+      msg.appendChild(s);
+    }
+    return msg;
   }
 
   /* ========== ПОДАРОК ========== */
@@ -604,8 +714,7 @@
     document.body.appendChild(container);
 
     // ⚠️ ВОТ ТУТ МЕНЯЕТСЯ ШАНС СЕРДЕЧКА:
-    // 0.5 = 50%.  0.3 = 30%,  0.8 = 80% и т.д.
-    const HEART_CHANCE = 0.15;
+    const HEART_CHANCE = 0.5;
 
     function loop() {
       if (Math.random() < HEART_CHANCE) {
@@ -613,22 +722,19 @@
       } else {
         normalFirework(container);
       }
-      // следующая ракета через 1.2–2.2 сек
       setTimeout(loop, 1200 + Math.random() * 1000);
     }
 
     loop();
   }
 
-  /* --- обычный разноцветный фейерверк --- */
   function normalFirework(container) {
-    const x = 15 + Math.random() * 70;   // vw
-    const y = 10 + Math.random() * 30;   // vh (сверху)
+    const x = 15 + Math.random() * 70;
+    const y = 10 + Math.random() * 30;
     const palette = ['#ff4444', '#ffaa00', '#44ff44', '#44aaff', '#ff44ff', '#ffff44', '#ffffff'];
     const color   = palette[Math.floor(Math.random() * palette.length)];
     const count   = 40 + Math.floor(Math.random() * 25);
 
-    // вспышка в центре
     const flash = document.createElement('div');
     flash.className = 'firework-flash';
     flash.style.left = x + 'vw';
@@ -660,10 +766,9 @@
     }
   }
 
-  /* --- сердечко с буквой М в середине --- */
   function heartFirework(container) {
-    const x = 22 + Math.random() * 56;  // vw (ближе к центру)
-    const y = 12 + Math.random() * 26;  // vh
+    const x = 22 + Math.random() * 56;
+    const y = 12 + Math.random() * 26;
     const palette = ['#ff4488', '#ff6688', '#ff3366', '#ff88aa', '#ff2266', '#ff99bb'];
     const count   = 64;
     const scale   = 3.6 + Math.random() * 0.5;
@@ -685,7 +790,6 @@
       p.style.boxShadow = `0 0 8px ${color}, 0 0 18px ${color}`;
       container.appendChild(p);
 
-      // небольшой разброс, чтобы сердечко не было "идеальным"
       const jitter = 6;
       const dx = hx * scale + (Math.random() - 0.5) * jitter;
       const dy = hy * scale + (Math.random() - 0.5) * jitter;
@@ -697,7 +801,6 @@
       setTimeout(() => p.remove(), 2100);
     }
 
-    // Буква М появляется в центре сердечка
     setTimeout(() => {
       const m = document.createElement('div');
       m.className = 'firework-M';
@@ -713,7 +816,11 @@
   function showTree() {
     document.body.classList.add('night');
     createMoon();
+    startStars();
     startSnow();
+
+    /* Сугробы — fixed напрямую в body, на весь экран снизу */
+    document.body.appendChild(createSnowdrifts());
 
     const container = document.createElement('div');
     container.className = 'tree-container';
@@ -803,11 +910,8 @@
       container.appendChild(rowEl);
     });
 
-    /* Надпись под ёлкой */
-    const msg = document.createElement('div');
-    msg.className = 'tree-message';
-    msg.textContent = 'Ну, чо с НОВЫМ ГОДОМ ☺';
-    container.appendChild(msg);
+    /* Надпись-гирлянда под ёлкой */
+    container.appendChild(createGarlandMessage());
 
     /* Подарки */
     const giftsRow = document.createElement('div');
@@ -842,8 +946,6 @@
     });
 
     setTimeout(() => container.classList.add('complete'), 4500);
-
-    /* ===== Запуск фейерверка после сборки ёлочки ===== */
     setTimeout(startFireworks, 5000);
   }
 
