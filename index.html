@@ -186,14 +186,15 @@
   /* ===== ПОДАРКИ ===== */
   .gifts-row {
     margin-top: 12px;
-    display: flex; gap: clamp(10px, 2vw, 22px);
+    display: flex; gap: clamp(14px, 2.5vw, 28px);
     justify-content: center; align-items: flex-end;
   }
   .gift {
     font-family: 'Courier New', monospace;
-    font-size: clamp(9px, 1.25vw, 16px);
+    font-size: clamp(11px, 1.5vw, 20px);
     line-height: 0.95; text-align: center; white-space: pre;
-    user-select: none; filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
+    user-select: none;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
   }
   .gift div { line-height: 0.95; letter-spacing: 1px; }
 
@@ -249,10 +250,10 @@
   @keyframes snowdrift-in { from { opacity: 0; } to { opacity: 1; } }
   .snowdrifts svg { width: 100%; height: 100%; display: block; }
 
-  /* ===== САНИ — ТЕПЕРЬ МАЛЕНЬКИЕ И "ВДАЛЕКЕ" ===== */
+  /* ===== САНИ ===== */
   .santa-sleigh {
     position: fixed;
-    bottom: 80vh;          /* выше, чтобы с меньшим размером оставался в небе */
+    bottom: 80vh;
     left: 0;
     z-index: 70;
     pointer-events: none;
@@ -263,17 +264,17 @@
     100% { transform: translateX(135vw); }
   }
   .santa-sleigh svg {
-    width: clamp(180px, 24vw, 340px);    /* было clamp(300px, 42vw, 560px) — ~в 1.6 раза меньше */
+    width: clamp(180px, 24vw, 340px);
     height: auto;
     display: block;
     overflow: visible;
-    opacity: 0.9;                        /* лёгкая дымка расстояния */
+    opacity: 0.9;
     filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
     animation: sleigh-bob 0.45s ease-in-out infinite alternate;
   }
   @keyframes sleigh-bob {
     from { transform: translateY(0) rotate(-0.5deg); }
-    to   { transform: translateY(-3px) rotate(0.5deg); }   /* было -5px */
+    to   { transform: translateY(-3px) rotate(0.5deg); }
   }
 
   /* ===== ФЕЙЕРВЕРК ===== */
@@ -576,7 +577,7 @@
     return wrap;
   }
 
-  /* ===== Сани с Дедом Морозом и оленями (SVG) ===== */
+  /* ===== Сани (SVG) ===== */
   const SLEIGH_SVG = `
   <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
@@ -603,7 +604,6 @@
       </radialGradient>
     </defs>
 
-    <!-- Снежный шлейф -->
     <g transform="translate(0, 95)">
       <circle cx="0"  cy="0"  r="3"   fill="#fff"><animate attributeName="opacity" values="0.9;0.1;0.9" dur="1s" repeatCount="indefinite"/></circle>
       <circle cx="-8" cy="3"  r="2.5" fill="#fff"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="1s" begin="0.17s" repeatCount="indefinite"/></circle>
@@ -613,7 +613,6 @@
       <circle cx="-34" cy="2" r="1.5" fill="#fff"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="1s" begin="0.83s" repeatCount="indefinite"/></circle>
     </g>
 
-    <!-- САНИ -->
     <g transform="translate(20, 30)">
       <ellipse cx="55" cy="92" rx="55" ry="4" fill="#000" opacity="0.25"/>
       <path d="M4,94 Q0,94 0,88 L0,80 Q0,74 6,74 L108,74"
@@ -628,7 +627,6 @@
       <path d="M14,54 L106,54" stroke="#f1c40f" stroke-width="2.5" opacity="0.9"/>
       <circle cx="60" cy="47" r="3" fill="#f1c40f" opacity="0.8"/>
 
-      <!-- Мешок с подарками -->
       <g transform="translate(12, 20)">
         <ellipse cx="0" cy="32" rx="16" ry="18" fill="#8b4513"/>
         <ellipse cx="0" cy="32" rx="14" ry="16" fill="#a0522d"/>
@@ -640,7 +638,6 @@
       </g>
     </g>
 
-    <!-- Дед Мороз сверху + искры -->
     <g transform="translate(65, 8)">
       <path d="M0,58 Q-4,36 12,32 Q28,30 30,44 Q30,58 28,58 Z"
             fill="url(#santaRed)" stroke="#7a1f16" stroke-width="1"/>
@@ -667,7 +664,6 @@
       <path d="M28,46 Q42,42 54,38" stroke="url(#santaRed)" stroke-width="6" stroke-linecap="round" fill="none"/>
       <circle cx="54" cy="38" r="4" fill="#fff"/>
 
-      <!-- искры -->
       <g>
         <circle cx="-5" cy="20" r="2.2" fill="#fff7cc" opacity="0">
           <animateTransform attributeName="transform" type="translate" values="0 0;-45 12" dur="1.8s" repeatCount="indefinite"/>
@@ -696,11 +692,9 @@
       </g>
     </g>
 
-    <!-- Вожжи -->
     <path d="M119,46 Q140,60 165,70"  stroke="#5a3a1e" stroke-width="2" fill="none" stroke-linecap="round"/>
     <path d="M119,46 Q195,60 270,68"  stroke="#5a3a1e" stroke-width="2" fill="none" stroke-linecap="round"/>
 
-    <!-- ОЛЕНЬ 1 -->
     <g transform="translate(160, 20)">
       <ellipse cx="36" cy="95" rx="34" ry="3" fill="#000" opacity="0.22"/>
       <g>
@@ -746,7 +740,6 @@
       </g>
     </g>
 
-    <!-- ОЛЕНЬ 2 (с красным носом) -->
     <g transform="translate(265, 20)">
       <ellipse cx="36" cy="95" rx="34" ry="3" fill="#000" opacity="0.22"/>
       <g>
@@ -838,7 +831,7 @@
     return msg;
   }
 
-  /* ===== Подарок ===== */
+  /* ===== ПОДАРОК — объёмный + с обводкой ===== */
   function createGift(boxColor, ribbonColor, hasBow) {
     const gift = document.createElement('div');
     gift.className = 'gift';
@@ -847,8 +840,14 @@
          ['§','§','§','§','§'],['§','§','§','§','§']]
       : [['§','§','§','§','§'],['§','§','§','§','§'],['§','§','§','§','§'],['§','§','§','§','§']];
 
+    const stroke = '#1a0a00';   // тёмно-коричневый, почти чёрный
+
     rows.forEach((row, ri) => {
       const line = document.createElement('div');
+      // объём: верх светлее, низ темнее
+      const brightness = 1.2 - ri * 0.09;
+      line.style.filter = `brightness(${brightness})`;
+
       row.forEach((ch, ci) => {
         const s = document.createElement('span');
         s.textContent = ch;
@@ -856,18 +855,27 @@
           const isRibbonCol = (ci === 2);
           const isBowRow    = hasBow && ri === 0;
           const isLidRow    = hasBow && ri === 1;
-          if (isBowRow) {
-            s.style.color = ribbonColor;
-            s.style.textShadow = '0 0 6px ' + ribbonColor;
-          } else if (isRibbonCol) {
-            s.style.color = ribbonColor;
-            s.style.textShadow = '0 0 4px ' + ribbonColor;
-          } else if (isLidRow) {
-            s.style.color = boxColor;
-            s.style.filter = 'brightness(1.15)';
-          } else {
-            s.style.color = boxColor;
-          }
+          let color;
+          if (isBowRow)         color = ribbonColor;
+          else if (isRibbonCol) color = ribbonColor;
+          else if (isLidRow)    color = boxColor;
+          else                  color = boxColor;
+
+          s.style.color = color;
+          // обводка (8 направлений) + тень снизу (объём) + мягкая тень
+          s.style.textShadow = `
+            -1px -1px 0 ${stroke},
+             1px -1px 0 ${stroke},
+            -1px  1px 0 ${stroke},
+             1px  1px 0 ${stroke},
+             0   -1px 0 ${stroke},
+             0    1px 0 ${stroke},
+            -1px  0   0 ${stroke},
+             1px  0   0 ${stroke},
+             0    2px 0 ${stroke},
+             0    3px 0 ${stroke},
+             0    4px 3px rgba(0,0,0,0.5)
+          `;
         }
         line.appendChild(s);
       });
@@ -882,7 +890,7 @@
     container.className = 'fireworks-container';
     document.body.appendChild(container);
 
-    const HEART_CHANCE = 0.5;
+    const HEART_CHANCE = 0.2027;
 
     function loop() {
       if (Math.random() < HEART_CHANCE) heartFirework(container);
@@ -1102,7 +1110,5 @@
     setTimeout(tick, Math.random() * 400);
   }
 </script>
-</body>
-</html>
 </body>
 </html>
