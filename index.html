@@ -217,34 +217,48 @@
   .gift:active {
     transform: scale(1.08) translateY(-3px);
   }
+
+  /* пока открыто пожелание — все подарки заблокированы */
+  body.wish-open .gift {
+    cursor: default;
+    pointer-events: none;
+  }
+  body.wish-open .gift:hover {
+    transform: none;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+  }
+
+  /* ===== ПОЖЕЛАНИЕ — ПО ЦЕНТРУ ЭКРАНА ===== */
   .wish-popup {
     position: fixed;
+    left: 50%;
+    top: 50%;
     z-index: 300;
     background: rgba(255,255,255,0.98);
     color: #1f2937;
     font-family: var(--font);
-    font-size: clamp(14px, 1.8vw, 20px);
-    padding: 14px 22px;
-    border-radius: 18px;
-    box-shadow: 0 8px 28px rgba(0,0,0,0.35),
-                0 0 0 2px rgba(250,204,21,0.6);
-    max-width: 90vw;
+    font-size: clamp(18px, 2.2vw, 26px);
+    padding: 22px 36px;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45),
+                0 0 0 3px rgba(250,204,21,0.65);
+    max-width: 88vw;
     text-align: center;
     pointer-events: none;
-    transform: translate(-50%, -100%) scale(0.6);
+    transform: translate(-50%, -50%) scale(0.6);
     opacity: 0;
-    animation: wish-pop 0.4s cubic-bezier(.2,1.4,.5,1) forwards;
+    animation: wish-pop 0.45s cubic-bezier(.2,1.4,.5,1) forwards;
   }
   @keyframes wish-pop {
-    0%   { transform: translate(-50%, -100%) scale(0.6); opacity: 0; }
-    100% { transform: translate(-50%, -140%) scale(1);   opacity: 1; }
+    0%   { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
   }
   .wish-popup.fade {
-    animation: wish-fade 0.5s ease-out forwards;
+    animation: wish-fade 0.6s ease-out forwards;
   }
   @keyframes wish-fade {
-    0%   { transform: translate(-50%, -140%) scale(1);   opacity: 1; }
-    100% { transform: translate(-50%, -180%) scale(0.9); opacity: 0; }
+    0%   { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
   }
 
   /* ===== ЛУНА ===== */
@@ -415,34 +429,39 @@
     'Желаю, чтобы всё получалось с первого раза ✨',
     'Пусть каждый день будет как праздник 🎁',
     'Счастья, любви и немного волшебства 💫',
-    'Пук-пук-пук пук-пук-пук пукипукипук',
+    'пук-пук-пук пук-пук-пук пуки-пуки-пук🎄',
     'Пусть сбудутся самые смелые мечты 🌟',
     'Гармонии, вдохновения и вкусного чая ☕',
     'Побольше поводов улыбаться 😊',
     'Пусть рядом всегда будут нужные люди 💛',
-    'Волшебства в обычных днях ❄️',
-    'Новых ярких впечатлений и тёплых встреч 🔥',
-    'Здоровья, удачи и всего самого доброго 🍀'
+    'Желаю,могать всех💪',
+    'Чтоб счастье было столько же,сколько и мандаринов на Новый Год!',
+    'Здоровья, удачи и всего самого доброго 🍀',
+    'Пусть проблем будет меньше, чем салатов!'
   ];
 
-  let wishZIndex = 300;
+  let anyWishOpen = false;
 
   function showWish(giftEl) {
-    const rect = giftEl.getBoundingClientRect();
+    // пока открыто любое пожелание — все подарки заблокированы
+    if (anyWishOpen) return;
+    anyWishOpen = true;
+    document.body.classList.add('wish-open');
+
     const text = WISHES[Math.floor(Math.random() * WISHES.length)];
 
     const popup = document.createElement('div');
     popup.className = 'wish-popup';
     popup.textContent = text;
-    popup.style.left = (rect.left + rect.width / 2) + 'px';
-    popup.style.top  = (rect.top - 10) + 'px';
-    popup.style.zIndex = ++wishZIndex;
-
     document.body.appendChild(popup);
 
     setTimeout(() => {
       popup.classList.add('fade');
-      setTimeout(() => popup.remove(), 600);
+      setTimeout(() => {
+        popup.remove();
+        anyWishOpen = false;
+        document.body.classList.remove('wish-open');
+      }, 600);
     }, 3000);
   }
 
@@ -930,7 +949,6 @@
 
     rows.forEach((row, ri) => {
       const line = document.createElement('div');
-      // объём: верх светлее, низ темнее
       const brightness = 1.2 - ri * 0.09;
       line.style.filter = `brightness(${brightness})`;
 
@@ -948,7 +966,6 @@
           else                  color = boxColor;
 
           s.style.color = color;
-          // обводка (8 направлений) + тень снизу (объём) + мягкая тень
           s.style.textShadow = `
             -1px -1px 0 ${stroke},
              1px -1px 0 ${stroke},
