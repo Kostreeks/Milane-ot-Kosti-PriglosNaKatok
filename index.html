@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Пошли на каток</title>
+<title>Пошли на каток(я не умею кататься)</title>
 <link href="https://fonts.cdnfonts.com/css/circlet" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
@@ -32,6 +32,11 @@
     line-height: 1.25; margin-bottom: 44px;
     text-shadow: 0 2px 12px rgba(0,0,0,0.08);
   }
+  .question .ps {
+  color: #9ca3af;
+  font-size: 0.7em;
+  opacity: 0.85;
+}
   .buttons { display: flex; gap: 36px; justify-content: center; flex-wrap: wrap; }
 
   button {
@@ -341,7 +346,7 @@
 
 <div id="app">
   <div class="scene" id="scene1">
-    <div class="question">пошли гулять на каток<br>2 января </div>
+    <div class="question">пошли гулять на каток<br>1 января <br><span class="ps">P.s.Я не умею каться</span>span></span></div>
     <div class="buttons">
       <button class="btn-yes" id="btnYes">да</button>
       <button class="btn-no"  id="btnNo">нет</button>
@@ -452,15 +457,15 @@
 
   /* ===== Почта ===== */
   function sendEmail(time) {
-    const subject = '🎿 Идём на каток 2 января!';
-    const body    = `Она согласилась пойти на каток 2 января.\nВремя: ${time}`;
+    const subject = '🎿 Идём на каток 1 января!';
+    const body    = `Она согласилась пойти на каток 1 января.\nВремя: ${time}`;
     const mailto  = `mailto:kosty.mol4@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailto;
   }
 
   function showEmailHint(time) {
-    const subject = '🎿 Идём на каток 2 января!';
-    const body    = `Она согласилась пойти на каток 2 января.\nВремя: ${time}`;
+    const subject = '🎿 Идём на каток 1 января!';
+    const body    = `Она согласилась пойти на каток 1 января.\nВремя: ${time}`;
     const gmail   = `https://mail.google.com/mail/?view=cm&fs=1&to=kosty.mol4@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     const div = document.createElement('div');
