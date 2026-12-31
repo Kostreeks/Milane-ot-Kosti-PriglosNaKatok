@@ -57,6 +57,7 @@
     70%  { transform: scale(1.7);  opacity: 0.35; filter: blur(3px); }
     100% { transform: scale(2.4);  opacity: 0;   filter: blur(8px); }
   }
+ 
   .popping { animation: bubble-pop 0.55s ease-out forwards; pointer-events: none; }
 
   .corner {
@@ -202,6 +203,49 @@
     filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
   }
   .gift div { line-height: 0.95; letter-spacing: 1px; }
+
+  /* ===== кликабельные подарки + пожелания ===== */
+  .gift {
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(.2,1.4,.5,1), filter 0.25s ease;
+  }
+  .gift:hover {
+    transform: scale(1.18) translateY(-6px);
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.6))
+            drop-shadow(0 0 12px rgba(253,224,71,0.5));
+  }
+  .gift:active {
+    transform: scale(1.08) translateY(-3px);
+  }
+  .wish-popup {
+    position: fixed;
+    z-index: 300;
+    background: rgba(255,255,255,0.98);
+    color: #1f2937;
+    font-family: var(--font);
+    font-size: clamp(14px, 1.8vw, 20px);
+    padding: 14px 22px;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35),
+                0 0 0 2px rgba(250,204,21,0.6);
+    max-width: 90vw;
+    text-align: center;
+    pointer-events: none;
+    transform: translate(-50%, -100%) scale(0.6);
+    opacity: 0;
+    animation: wish-pop 0.4s cubic-bezier(.2,1.4,.5,1) forwards;
+  }
+  @keyframes wish-pop {
+    0%   { transform: translate(-50%, -100%) scale(0.6); opacity: 0; }
+    100% { transform: translate(-50%, -140%) scale(1);   opacity: 1; }
+  }
+  .wish-popup.fade {
+    animation: wish-fade 0.5s ease-out forwards;
+  }
+  @keyframes wish-fade {
+    0%   { transform: translate(-50%, -140%) scale(1);   opacity: 1; }
+    100% { transform: translate(-50%, -180%) scale(0.9); opacity: 0; }
+  }
 
   /* ===== ЛУНА ===== */
   .moon {
@@ -364,6 +408,43 @@
   const btnNo  = document.getElementById('btnNo');
   const corn1  = document.getElementById('corn1');
   const corn2  = document.getElementById('corn2');
+
+  /* ===== Пожелания для подарков ===== */
+  const WISHES = [
+    'Пусть новый год принесёт много счастья 🎄',
+    'Желаю, чтобы всё получалось с первого раза ✨',
+    'Пусть каждый день будет как праздник 🎁',
+    'Счастья, любви и немного волшебства 💫',
+    'Пук-пук-пук пук-пук-пук пукипукипук',
+    'Пусть сбудутся самые смелые мечты 🌟',
+    'Гармонии, вдохновения и вкусного чая ☕',
+    'Побольше поводов улыбаться 😊',
+    'Пусть рядом всегда будут нужные люди 💛',
+    'Волшебства в обычных днях ❄️',
+    'Новых ярких впечатлений и тёплых встреч 🔥',
+    'Здоровья, удачи и всего самого доброго 🍀'
+  ];
+
+  let wishZIndex = 300;
+
+  function showWish(giftEl) {
+    const rect = giftEl.getBoundingClientRect();
+    const text = WISHES[Math.floor(Math.random() * WISHES.length)];
+
+    const popup = document.createElement('div');
+    popup.className = 'wish-popup';
+    popup.textContent = text;
+    popup.style.left = (rect.left + rect.width / 2) + 'px';
+    popup.style.top  = (rect.top - 10) + 'px';
+    popup.style.zIndex = ++wishZIndex;
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => {
+      popup.classList.add('fade');
+      setTimeout(() => popup.remove(), 600);
+    }, 3000);
+  }
 
   /* ===== «НЕТ» ===== */
   btnNo.addEventListener('click', () => {
@@ -886,6 +967,12 @@
       });
       gift.appendChild(line);
     });
+
+    gift.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showWish(gift);
+    });
+
     return gift;
   }
 
